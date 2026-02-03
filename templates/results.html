@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Results - Vidya Kunj Coaching Institute{% endblock %}
+
+{% block content %}
+<section class="section-padding">
+    <div class="container">
+        <h1 class="text-center mb-2">Hall of Fame</h1>
+        <p class="text-center mb-2">Celebrating our students' outstanding achievements.</p>
+
+        <!-- Toppers Grid -->
+        <h2 class="mb-2" style="border-bottom: 2px solid var(--primary-color); display: inline-block;">Latest Toppers
+        </h2>
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 50px;">
+            <div class="card">
+                <div style="background-color: var(--primary-color); color: white; padding: 15px; text-align: center;">
+                    <h3>Rahul Kumar</h3>
+                    <p>CBSE Class 12</p>
+                </div>
+                <div style="padding: 20px; text-align: center;">
+                    <div
+                        style="width: 100px; height: 100px; background-color: #eee; border-radius: 50%; margin: 0 auto 15px; overflow: hidden;">
+                        <img src="{{ url_for('static', filename='images/topper1.png') }}" alt="Topper"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h2 class="mb-1" style="color: var(--primary-color);">96%</h2>
+                    <p>District Topper (Science)</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="background-color: var(--primary-color); color: white; padding: 15px; text-align: center;">
+                    <h3>Priya Kumari</h3>
+                    <p>Bihar Board Class 10</p>
+                </div>
+                <div style="padding: 20px; text-align: center;">
+                    <div
+                        style="width: 100px; height: 100px; background-color: #eee; border-radius: 50%; margin: 0 auto 15px; overflow: hidden;">
+                        <img src="{{ url_for('static', filename='images/topper2.png') }}" alt="Topper"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h2 class="mb-1" style="color: var(--primary-color);">94%</h2>
+                    <p>School Topper</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="background-color: var(--primary-color); color: white; padding: 15px; text-align: center;">
+                    <h3>Amit Singh</h3>
+                    <p>NEET Qualified</p>
+                </div>
+                <div style="padding: 20px; text-align: center;">
+                    <div
+                        style="width: 100px; height: 100px; background-color: #eee; border-radius: 50%; margin: 0 auto 15px; overflow: hidden;">
+                        <img src="{{ url_for('static', filename='images/topper3.png') }}" alt="Topper"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h2 class="mb-1" style="color: var(--primary-color);">620/720</h2>
+                    <p>Admitted to PMCH</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- List Results -->
+        <h2 class="mb-2">More Achievements</h2>
+        <ul style="list-style: none;">
+            <li
+                style="background: white; padding: 15px; margin-bottom: 10px; border-left: 5px solid var(--primary-color); box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                <strong>Sneha Gupta:</strong> 92% in Class 12 Commerce
+            </li>
+            <li
+                style="background: white; padding: 15px; margin-bottom: 10px; border-left: 5px solid var(--primary-color); box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                <strong>Rohan Das:</strong> 91% in Class 10 CBSE
+            </li>
+            <li
+                style="background: white; padding: 15px; margin-bottom: 10px; border-left: 5px solid var(--primary-color); box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                <strong>Aman Verma:</strong> Qualified JEE Main with 98 Percentile
+            </li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

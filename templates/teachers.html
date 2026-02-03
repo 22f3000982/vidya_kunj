@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Teachers - Vidya Kunj Coaching Institute{% endblock %}
+
+{% block content %}
+<section class="section-padding">
+    <div class="container">
+        <h1 class="text-center mb-2">Our Faculty Members</h1>
+        <p class="text-center mb-2">Meet our team of 15+ experienced educators dedicated to your success.</p>
+
+        <!-- Group Photo Placeholder -->
+        <div style="margin-bottom: 50px; text-align: center;">
+            <img src="{{ url_for('static', filename='images/staff_group.png') }}" alt="Vidya Kunj Staff Group Photo"
+                style="border-radius: 10px; width: 100%; max-height: 500px; object-fit: cover; background-color: #eee;">
+            <p style="margin-top: 10px; color: #666;">Our Dedicated Team</p>
+        </div>
+
+        <!-- Teachers Grid -->
+        <div class="teachers-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+            {% for teacher in teachers %}
+            <div class="card teacher-card {% if loop.index > 6 %}hidden-teacher{% endif %}"
+                style="text-align: center; padding: 20px; display: {% if loop.index > 6 %}none{% else %}flex{% endif %};">
+                <div
+                    style="width: 120px; height: 120px; background-color: #ddd; border-radius: 50%; margin: 0 auto 15px; overflow: hidden;">
+                    <!-- Using a generic placeholder if specific image not found, or rotating 4 images -->
+                    <img src="{{ url_for('static', filename='images/teacher' ~ ((loop.index - 1) % 4 + 1) ~ '.png') }}"
+                        alt="{{ teacher.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h3>{{ teacher.name }}</h3>
+                <p style="color: var(--primary-color); font-weight: 600;">{{ teacher.subject }}</p>
+                <p>{{ teacher.qual }}</p>
+
+                <!-- Expanded Content -->
+                <div class="teacher-bio"
+                    style="display: none; margin-top: 15px; text-align: left; font-size: 0.9rem; color: #555;">
+                    <p>{{ teacher.bio }}</p>
+                </div>
+
+                <a href="javascript:void(0)" class="read-more-btn"
+                    style="margin-top: 10px; display: inline-block; color: var(--secondary-color); font-weight: 600; text-decoration: none; font-size: 0.9rem;">
+                    Read More <i class="fas fa-arrow-right" style="font-size: 0.8em; margin-left: 5px;"></i>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center" style="margin-top: 40px;">
+            <button id="showAllBtn" class="btn btn-primary" style="padding: 12px 30px;">Show All Teachers</button>
+        </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // Show All Teachers Logic
+                const showAllBtn = document.getElementById('showAllBtn');
+                const hiddenTeachers = document.querySelectorAll('.hidden-teacher');
+                let isExpanded = false;
+
+                if (hiddenTeachers.length === 0) {
+                    showAllBtn.style.display = 'none';
+                }
+
+                showAllBtn.addEventListener('click', function () {
+                    if (!isExpanded) {
+                        hiddenTeachers.forEach(card => {
+                            card.style.display = 'flex';
+                            gsap.from(card, { opacity: 0, y: 20, duration: 0.5 });
+                        });
+                        this.textContent = 'Show Less Teachers';
+                        isExpanded = true;
+                    } else {
+                        hiddenTeachers.forEach(card => {
+                            card.style.display = 'none';
+                        });
+                        this.textContent = 'Show All Teachers';
+                        // Scroll back to top of grid smoothly
+                        document.querySelector('.teachers-grid').scrollIntoView({ behavior: 'smooth' });
+                        isExpanded = false;
+                    }
+                });
+
+                // Read More Logic
+                document.querySelectorAll('.read-more-btn').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        const bio = this.previousElementSibling; // The div.teacher-bio
+                        if (bio.style.display === 'none' || bio.style.display === '') {
+                            bio.style.display = 'block';
+                            this.innerHTML = 'Read Less <i class="fas fa-chevron-up" style="font-size: 0.8em; margin-left: 5px;"></i>';
+                        } else {
+                            bio.style.display = 'none';
+                            this.innerHTML = 'Read More <i class="fas fa-arrow-right" style="font-size: 0.8em; margin-left: 5px;"></i>';
+                        }
+                    });
+                });
+            });
+        </script>
+    </div>
+</section>
+{% endblock %}

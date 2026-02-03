@@ -1,0 +1,654 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Vidya Kunj Coaching Institute{% endblock %}
+
+{% block head %}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-modern galaxy-hero">
+    <canvas class="webgl"></canvas>
+    <div class="container hero-grid">
+        <div>
+            <div class="hero-badge"><i class="fas fa-bolt"></i> Best Coaching for Board & Entrance</div>
+            <h1 class="hero-title">One Step Ahead This Session</h1>
+            <p class="hero-subtitle">Vidya Kunj Coaching Institute — trusted guidance for CBSE & Bihar Board with
+                focused mentoring, tests, and results.</p>
+            <div class="hero-actions">
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Join Now</a>
+                <a href="{{ url_for('courses') }}" class="btn btn-outline">View Courses</a>
+            </div>
+        </div>
+        <div class="hero-image-wrap">
+            <img class="hero-image" src="{{ url_for('static', filename='images/hero -bg.jpeg') }}"
+                alt="Vidya Kunj Students">
+        </div>
+    </div>
+</section>
+
+<!-- Admission Notice Strip -->
+<section class="section-padding" style="padding-top: 40px;">
+    <div class="container">
+        <div class="notice-strip">
+            <div>
+                <div class="notice-title">Admissions Open 2026–27</div>
+                <p style="color: var(--text-light); margin-top: 6px;">Limited seats • Scholarship test every Sunday •
+                    Free counseling for Class 8–12</p>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <span class="badge badge-info"><i class="fas fa-calendar-check"></i> New Batch: 15 Feb</span>
+                <a href="{{ url_for('static', filename='docs/board.pdf') }}" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Board Test Schedule (PDF)</a>
+                <a href="{{ url_for('static', filename='docs/non_board.pdf') }}" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Non-Board Test Schedule (PDF)</a>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary btn-sm">Enroll Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GSAP Animation -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        gsap.from(".hero-title", {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out"
+        });
+
+        gsap.from(".hero-subtitle", {
+            y: 25,
+            opacity: 0,
+            duration: 0.9,
+            delay: 0.2,
+            ease: "power3.out"
+        });
+
+        gsap.from(".hero-buttons", {
+            y: 20,
+            opacity: 0,
+            duration: 1,
+            delay: 0.4,
+            ease: "power3.out"
+        });
+    });
+</script>
+
+<!-- About Section -->
+<section class="section-padding">
+    <div class="container">
+        <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="{{ url_for('static', filename='images/director.png') }}" alt="Director Vidya Sagar Yadav"
+                        style="border-radius: 10px; width: 100%; object-fit: cover;">
+                </div>
+                <div style="flex: 2; min-width: 300px;">
+                    <h2 class="mb-2" style="color: var(--primary-color);">About Vidya Kunj</h2>
+                    <p style="margin-bottom: 20px;">Established in 2010, Vidya Kunj Coaching Institute has grown from a
+                        humble beginning to one of the most trusted educational institutions in Darbhanga. Recognized by
+                        the Government of Bihar (Reg. No.: SMP/EDU 03-29).</p>
+                    <h3 style="color: var(--primary-color); font-size: 1.5rem;">Director's Message</h3>
+                    <p style="font-style: italic; margin-bottom: 20px;">"Our mission is to empower students with
+                        knowledge and character. At Vidya Kunj, we believe in unlocking the potential of every child
+                        through disciplined guidance and quality education."</p>
+                    <h4 style="margin-bottom: 5px;">Vidya Sagar Yadav</h4>
+                    <p><strong>Director</strong></p>
+                    <a href="{{ url_for('about') }}" class="btn btn-outline btn-sm" style="margin-top: 10px;">Read
+                        More <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Highlights -->
+<section class="section-padding">
+    <div class="container">
+        <div class="grid-3"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+            <div class="card text-center fade-up" style="padding: 30px;">
+                <i class="fas fa-certificate"
+                    style="font-size: 3rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                <h3>Govt Recognized</h3>
+                <p>Bihar Sarkar dwara manyata prapt shikshan sansthan (Reg. No.: SMP/EDU 03-29)</p>
+            </div>
+            <div class="card text-center fade-up" style="transition-delay: 0.1s; padding: 30px;">
+                <i class="fas fa-chalkboard-teacher"
+                    style="font-size: 3rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                <h3>Expert Faculty</h3>
+                <p>15+ Experienced Teachers dedicated to student success across all streams.</p>
+            </div>
+            <div class="card text-center fade-up" style="transition-delay: 0.2s; padding: 30px;">
+                <i class="fas fa-user-graduate"
+                    style="font-size: 3rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                <h3>Proven Results</h3>
+                <p>Thousands of successful students in Medical, Engineering, and Board Exams.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section-padding" style="background-color: var(--light-grey);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Students Choose Vidya Kunj</h2>
+            <p class="section-subtitle">Focused mentoring, disciplined learning, and consistent results across boards
+                and competitive exams.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon-badge"><i class="fas fa-user-check"></i></div>
+                <h3>Personal Mentorship</h3>
+                <p>Weekly progress tracking, parent updates, and one-to-one doubt sessions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-badge"><i class="fas fa-clipboard-list"></i></div>
+                <h3>Test Series & Analysis</h3>
+                <p>Chapter-wise tests, full syllabus mocks, and detailed performance analytics.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-badge"><i class="fas fa-chalkboard"></i></div>
+                <h3>Concept First Learning</h3>
+                <p>Strong fundamentals with NCERT-first approach and exam-specific strategies.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-badge"><i class="fas fa-people-group"></i></div>
+                <h3>Small Batches</h3>
+                <p>Limited seats per batch to ensure focus, interaction, and clarity.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Special Batches -->
+<section class="section-padding" style="background-color: var(--light-grey);">
+    <div class="container">
+        <h2 class="text-center mb-2">Special Entrance Preparation</h2>
+        <div class="grid-2"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+            <!-- Engineering/Medical -->
+            <div class="card" style="padding: 30px; border-left: 5px solid var(--primary-color);">
+                <h3><i class="fas fa-stethoscope"></i> NEET & JEE</h3>
+                <p>Comprehensive preparation for Medical and Engineering entrance exams (Main + Advance).</p>
+            </div>
+            <!-- Commerce/Others -->
+            <div class="card" style="padding: 30px; border-left: 5px solid var(--accent-color);">
+                <h3><i class="fas fa-chart-line"></i> CA, CS & CMA</h3>
+                <p>Special foundation batches for Commerce professional courses and CUET preparation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Facilities & Safety -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Facilities & Student Care</h2>
+            <p class="section-subtitle">A safe, supportive, and structured learning environment for every student.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon-badge"><i class="fas fa-clipboard-check"></i></div>
+                <h3>Weekly Tests</h3>
+                <p>Regular tests with feedback and performance tracking for every student.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-badge"><i class="fas fa-shield-heart"></i></div>
+                <h3>Safe Campus</h3>
+                <p>Student-friendly policies, secure premises, and dedicated support staff.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-badge"><i class="fas fa-bus"></i></div>
+                <h3>Easy Commute</h3>
+                <p>Well-connected location and guidance for local transport options.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-badge"><i class="fas fa-book-open"></i></div>
+                <h3>Study Material</h3>
+                <p>Handpicked notes, weekly practice sheets, and exam-ready question banks.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Results Section -->
+<section class="section-padding">
+    <div class="container">
+        <h2 class="text-center mb-2">Our Star Performers</h2>
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 30px;">
+            <div class="card">
+                <div style="background-color: var(--primary-color); color: white; padding: 15px; text-align: center;">
+                    <h3>Rahul Kumar</h3>
+                    <p>CBSE Class 12</p>
+                </div>
+                <div style="padding: 20px; text-align: center;">
+                    <div
+                        style="width: 100px; height: 100px; background-color: #eee; border-radius: 50%; margin: 0 auto 15px; overflow: hidden;">
+                        <img src="{{ url_for('static', filename='images/topper1.png') }}" alt="Topper"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h2 class="mb-1" style="color: var(--primary-color);">96%</h2>
+                    <p>District Topper (Science)</p>
+                </div>
+            </div>
+            <div class="card">
+                <div style="background-color: var(--primary-color); color: white; padding: 15px; text-align: center;">
+                    <h3>Priya Kumari</h3>
+                    <p>Bihar Board Class 10</p>
+                </div>
+                <div style="padding: 20px; text-align: center;">
+                    <div
+                        style="width: 100px; height: 100px; background-color: #eee; border-radius: 50%; margin: 0 auto 15px; overflow: hidden;">
+                        <img src="{{ url_for('static', filename='images/topper2.png') }}" alt="Topper"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h2 class="mb-1" style="color: var(--primary-color);">94%</h2>
+                    <p>School Topper</p>
+                </div>
+            </div>
+            <div class="card">
+                <div style="background-color: var(--primary-color); color: white; padding: 15px; text-align: center;">
+                    <h3>Amit Singh</h3>
+                    <p>NEET Qualified</p>
+                </div>
+                <div style="padding: 20px; text-align: center;">
+                    <div
+                        style="width: 100px; height: 100px; background-color: #eee; border-radius: 50%; margin: 0 auto 15px; overflow: hidden;">
+                        <img src="{{ url_for('static', filename='images/topper3.png') }}" alt="Topper"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h2 class="mb-1" style="color: var(--primary-color);">620/720</h2>
+                    <p>Admitted to PMCH</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <a href="{{ url_for('results') }}" class="btn btn-outline">View All Results</a>
+        </div>
+    </div>
+</section>
+
+<!-- Teachers Section -->
+<section class="section-padding" style="background-color: var(--light-grey);">
+    <div class="container">
+        <h2 class="text-center mb-2">Expert Faculty</h2>
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px;">
+            <!-- Teacher 1 -->
+            <div class="card" style="text-align: center; padding: 20px;">
+                <div
+                    style="width: 100px; height: 100px; background-color: #ddd; border-radius: 50%; margin: 0 auto 15px; overflow: hidden;">
+                    <img src="{{ url_for('static', filename='images/teacher1.png') }}" alt="Teacher"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h3>S.K. Mishra</h3>
+                <p style="color: var(--primary-color); font-weight: 600;">Physics</p>
+            </div>
+            <!-- Teacher 2 -->
+            <div class="card" style="text-align: center; padding: 20px;">
+                <div
+                    style="width: 100px; height: 100px; background-color: #ddd; border-radius: 50%; margin: 0 auto 15px; overflow: hidden;">
+                    <img src="{{ url_for('static', filename='images/teacher2.png') }}" alt="Teacher"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h3>R.K. Singh</h3>
+                <p style="color: var(--primary-color); font-weight: 600;">Mathematics</p>
+            </div>
+            <!-- Teacher 3 -->
+            <div class="card" style="text-align: center; padding: 20px;">
+                <div
+                    style="width: 100px; height: 100px; background-color: #ddd; border-radius: 50%; margin: 0 auto 15px; overflow: hidden;">
+                    <img src="{{ url_for('static', filename='images/teacher3.png') }}" alt="Teacher"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h3>Anjali Verma</h3>
+                <p style="color: var(--primary-color); font-weight: 600;">Biology</p>
+            </div>
+            <!-- Teacher 4 -->
+            <div class="card" style="text-align: center; padding: 20px;">
+                <div
+                    style="width: 100px; height: 100px; background-color: #ddd; border-radius: 50%; margin: 0 auto 15px; overflow: hidden;">
+                    <img src="{{ url_for('static', filename='images/teacher4.png') }}" alt="Teacher"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h3>Vikram Jha</h3>
+                <p style="color: var(--primary-color); font-weight: 600;">Chemistry</p>
+            </div>
+        </div>
+        <div class="text-center">
+            <a href="{{ url_for('teachers') }}" class="btn btn-outline">Meet Our Team</a>
+        </div>
+    </div>
+</section>
+
+<!-- Student Testimonials -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">What Students Say</h2>
+            <p class="section-subtitle">Real stories from our students and parents about their learning experience.</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p>“The weekly tests and doubt sessions helped me improve my Physics score from 62 to 92.”</p>
+                <div class="author">Anjali Kumari • Class 12 (CBSE)</div>
+            </div>
+            <div class="testimonial-card">
+                <p>“Teachers are very supportive. The test analysis tells me exactly where I need to improve.”</p>
+                <div class="author">Rohit Singh • JEE Aspirant</div>
+            </div>
+            <div class="testimonial-card">
+                <p>“Small batches and regular parent meetings gave me full confidence in my son’s progress.”</p>
+                <div class="author">Parent of Class 10 Student</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-padding" style="background-color: var(--light-grey);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Quick answers about admission, batches, and study support.</p>
+        </div>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h4>How to take admission?</h4>
+                <p>Call us or visit the center. Counseling and batch selection are done the same day.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Do you provide test series?</h4>
+                <p>Yes. Chapter-wise, unit tests, and full syllabus mocks with detailed analysis.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Are scholarships available?</h4>
+                <p>Scholarships are offered based on the Sunday assessment test and previous performance.</p>
+            </div>
+            <div class="faq-item">
+                <h4>What boards/exams are covered?</h4>
+                <p>CBSE, Bihar Board, NEET, JEE, CUET, and Commerce foundation courses.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-card" style="display: grid; gap: 20px; align-items: center; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+            <div>
+                <h2>Ready to Start Your Journey?</h2>
+                <p>Speak with our academic counselor and choose the right batch for your goals.</p>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Book Counseling</a>
+                <a href="{{ url_for('courses') }}" class="btn btn-outline-light">Explore Courses</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cultural Glimpses (Simple Slider) -->
+<section class="section-padding" id="cultural-section">
+    <div class="container">
+        <h2 class="text-center mb-2 fade-up">Cultural Glimpses</h2>
+
+        <!-- Navigation Buttons -->
+        <!-- Placed top-right or centered? Centered looks good per previous design -->
+        <div class="text-center mb-4 fade-up">
+            <button id="prevBtn" class="btn btn-outline small-btn"><i class="fas fa-chevron-left"></i></button>
+            <button id="nextBtn" class="btn btn-outline small-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Scroller Container -->
+        <div class="cultural-scroller fade-up">
+            <!-- Item 1 -->
+            <div class="cultural-item">
+                <img src="{{ url_for('static', filename='images/saraswati_puja_celebration_1769865494980.png') }}"
+                    alt="Saraswati Puja">
+                <div class="cultural-caption">Saraswati Puja</div>
+            </div>
+            <!-- Item 2 -->
+            <div class="cultural-item">
+                <img src="{{ url_for('static', filename='images/independence_day_celebration_1769865516620.png') }}"
+                    alt="Independence Day">
+                <div class="cultural-caption">Independence Day</div>
+            </div>
+            <!-- Item 3 -->
+            <div class="cultural-item">
+                <img src="{{ url_for('static', filename='images/sports_day_event_1769865539784.png') }}"
+                    alt="Sports Day">
+                <div class="cultural-caption">Annual Sports Day</div>
+            </div>
+            <!-- Item 4 -->
+            <div class="cultural-item">
+                <img src="{{ url_for('static', filename='images/prize_distribution_ceremony_1769865570589.png') }}"
+                    alt="Prize Distribution">
+                <div class="cultural-caption">Prize Distribution</div>
+            </div>
+            <!-- Item 5 -->
+            <div class="cultural-item">
+                <img src="{{ url_for('static', filename='images/saraswati_puja_celebration_1769865494980.png') }}"
+                    alt="Saraswati Puja">
+                <div class="cultural-caption">Saraswati Puja</div>
+            </div>
+            <!-- Item 6 -->
+            <div class="cultural-item">
+                <img src="{{ url_for('static', filename='images/independence_day_celebration_1769865516620.png') }}"
+                    alt="Independence Day">
+                <div class="cultural-caption">Independence Day</div>
+            </div>
+        </div>
+
+        <div class="text-center" style="margin-top: 40px;">
+            <a href="{{ url_for('gallery') }}" class="btn btn-outline fade-up">View More Photos</a>
+        </div>
+    </div>
+</section>
+
+<!-- Simple Slider Script -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const scroller = document.querySelector('.cultural-scroller');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        if (!scroller || !prevBtn || !nextBtn) return;
+
+        const scrollAmount = 300;
+
+        prevBtn.addEventListener('click', () => {
+            scroller.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+
+        nextBtn.addEventListener('click', () => {
+            scroller.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+    });
+</script>
+
+<!-- Why Choose Us -->
+<section class="section-padding">
+    <div class="container text-center">
+        <h2 class="mb-2">Why Choose Vidya Kunj?</h2>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+            <span
+                style="padding: 10px 20px; background: #e3f2fd; border-radius: 20px; color: var(--primary-color); font-weight: 600;">Weekly
+                Tests</span>
+            <span
+                style="padding: 10px 20px; background: #e3f2fd; border-radius: 20px; color: var(--primary-color); font-weight: 600;">Doubt
+                Classes</span>
+            <span
+                style="padding: 10px 20px; background: #e3f2fd; border-radius: 20px; color: var(--primary-color); font-weight: 600;">CCTV
+                Security</span>
+        </div>
+        <div style="margin-top: 40px;">
+            <a href="{{ url_for('facilities') }}" class="btn btn-primary">View All Facilities</a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section-padding" style="background-color: var(--primary-color); color: white; text-align: center;">
+    <div class="container">
+        <h2 style="color: white;">Admissions Open for New Session</h2>
+        <p style="margin-bottom: 20px; color: rgba(255,255,255,0.9);">Join the best coaching institute in Darbhanga
+            today!</p>
+        <a href="tel:8084745678" class="btn" style="background: white; color: var(--primary-color);"><i
+                class="fas fa-phone"></i> Call 8084745678</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module">
+    import * as THREE from "https://unpkg.com/three@0.149.0/build/three.module.js";
+    import { OrbitControls } from "https://unpkg.com/three@0.149.0/examples/jsm/controls/OrbitControls.js";
+
+    const canvas = document.querySelector("canvas.webgl");
+    if (!canvas) {
+        return;
+    }
+
+    const scene = new THREE.Scene();
+
+    const parameters = {
+        count: 80000,
+        size: 0.012,
+        radius: 9,
+        branches: 7,
+        spin: 1,
+        randomness: 1,
+        randomnessPower: 3,
+        innerColor: "#ff6030",
+        outerColor: "#070041"
+    };
+
+    let geometry = null;
+    let material = null;
+    let points = null;
+
+    const generateGalaxy = () => {
+        if (points !== null) {
+            geometry.dispose();
+            material.dispose();
+            scene.remove(points);
+        }
+
+        geometry = new THREE.BufferGeometry();
+
+        const positions = new Float32Array(parameters.count * 3);
+        const colors = new Float32Array(parameters.count * 3);
+
+        const insideColor = new THREE.Color(parameters.innerColor);
+        const outsideColor = new THREE.Color(parameters.outerColor);
+
+        for (let i = 0; i < parameters.count; i++) {
+            const i3 = i * 3;
+
+            const radius = Math.random() * parameters.radius;
+            const spinAngle = radius * parameters.spin;
+            const branchAngle =
+                ((i % parameters.branches) / parameters.branches) * Math.PI * 2;
+
+            const randomY =
+                Math.pow(Math.random(), parameters.randomnessPower) *
+                (Math.random() < 0.5 ? 1 : -1) *
+                parameters.randomness;
+            const randomX =
+                Math.pow(Math.random(), parameters.randomnessPower) *
+                (Math.random() < 0.5 ? 1 : -1) *
+                parameters.randomness;
+            const randomZ =
+                Math.pow(Math.random(), parameters.randomnessPower) *
+                (Math.random() < 0.5 ? 1 : -1) *
+                parameters.randomness;
+
+            positions[i3 + 0] = Math.cos(branchAngle + spinAngle) * radius + randomX;
+            positions[i3 + 1] = randomY / radius;
+            positions[i3 + 2] = Math.sin(branchAngle + spinAngle) * radius + randomZ;
+
+            const mixedColor = insideColor.clone();
+            mixedColor.lerp(outsideColor, radius / parameters.radius);
+
+            colors[i3 + 0] = mixedColor.r;
+            colors[i3 + 1] = mixedColor.g;
+            colors[i3 + 2] = mixedColor.b;
+        }
+
+        geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+        material = new THREE.PointsMaterial({
+            size: parameters.size,
+            sizeAttenuation: true,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            vertexColors: true
+        });
+
+        points = new THREE.Points(geometry, material);
+        scene.add(points);
+    };
+
+    generateGalaxy();
+
+    const sizes = {
+        width: window.innerWidth,
+        height: Math.max(window.innerHeight * 0.7, 520)
+    };
+
+    const camera = new THREE.PerspectiveCamera(
+        75,
+        sizes.width / sizes.height,
+        0.1,
+        1000
+    );
+    camera.position.x = 0;
+    camera.position.y = 15;
+    camera.position.z = 5;
+    scene.add(camera);
+
+    const renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true
+    });
+    renderer.setSize(sizes.width, sizes.height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    window.addEventListener("resize", () => {
+        sizes.width = window.innerWidth;
+        sizes.height = Math.max(window.innerHeight * 0.7, 520);
+
+        camera.aspect = sizes.width / sizes.height;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(sizes.width, sizes.height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    });
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    const clock = new THREE.Clock();
+
+    const tick = () => {
+        const elapsedTime = clock.getElapsedTime();
+
+        if (points) {
+            points.rotation.y = elapsedTime * 0.1;
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+        window.requestAnimationFrame(tick);
+    };
+
+    tick();
+</script>
+{% endblock %}

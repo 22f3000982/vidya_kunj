@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses - Vidya Kunj Coaching Institute{% endblock %}
+
+{% block content %}
+<section class="section-padding">
+    <div class="container">
+        <h1 class="text-center mb-2">Our Courses & Batches</h1>
+
+        <!-- Batch System -->
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px;">
+            <!-- Morning Batch -->
+            <div class="card">
+                <div style="background-color: var(--primary-color); color: white; padding: 20px; text-align: center;">
+                    <h3 style="color: white; margin-bottom: 0;">Morning Batch</h3>
+                </div>
+                <div style="padding: 30px;">
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                style="color: green; margin-right: 10px;"></i> Bihar Board + CBSE</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                style="color: green; margin-right: 10px;"></i> Class 9 to 12</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                style="color: green; margin-right: 10px;"></i> Hindi & English Medium</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                style="color: green; margin-right: 10px;"></i> Science, Commerce, Arts</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Evening Batch -->
+            <div class="card">
+                <div style="background-color: #34495e; color: white; padding: 20px; text-align: center;">
+                    <h3 style="color: white; margin-bottom: 0;">Evening Batch</h3>
+                </div>
+                <div style="padding: 30px;">
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                style="color: green; margin-right: 10px;"></i> CBSE Board Focus</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                style="color: green; margin-right: 10px;"></i> Class 5 to 10</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                style="color: green; margin-right: 10px;"></i> English Medium Only</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                style="color: green; margin-right: 10px;"></i> Special Attention for Foundation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Entrance Prep -->
+        <h2 class="text-center mb-2">Entrance & Competitive Exams</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+            <div class="card text-center" style="padding: 20px;">
+                <i class="fas fa-user-md"
+                    style="font-size: 2rem; color: var(--primary-color); margin-bottom: 10px;"></i>
+                <h4>NEET</h4>
+                <p>Medical Entrance</p>
+            </div>
+            <div class="card text-center" style="padding: 20px;">
+                <i class="fas fa-cogs" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 10px;"></i>
+                <h4>JEE (Main+Adv)</h4>
+                <p>Engineering Entrance</p>
+            </div>
+            <div class="card text-center" style="padding: 20px;">
+                <i class="fas fa-briefcase"
+                    style="font-size: 2rem; color: var(--primary-color); margin-bottom: 10px;"></i>
+                <h4>CA / CS / CMA</h4>
+                <p>Commerce Foundation</p>
+            </div>
+            <div class="card text-center" style="padding: 20px;">
+                <i class="fas fa-university"
+                    style="font-size: 2rem; color: var(--primary-color); margin-bottom: 10px;"></i>
+                <h4>CUET</h4>
+                <p>University Entrance</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
